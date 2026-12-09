@@ -9,5 +9,35 @@
   "harness_revision": "3c7feca4c5b3db77c2eb837228d8c3240ce17095",
   "repository": "lean4human/L4H-20261209-090430-F128-ChorgeDixitKumarMittagLefflerParameterOrder",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Show that for every fixed $z\\in\\mathbb C$, the entire function $b\\mapsto E_{2,b}(z)$ of the complex variable $b$ has order $1$.",
+          "title": "Chorge, Dixit and Kumar’s Question on the Order of the Mittag–Leffler Function in Its Second Parameter",
+          "value": "The order gives the double-logarithmic growth rate in the second parameter across the full complex b-plane for each fixed argument z."
+        },
+        "zh": {
+          "statement": "证明对任意固定的 $z\\in\\mathbb C$，复变量 $b$ 的整函数 $b\\mapsto E_{2,b}(z)$ 的阶等于 $1$。",
+          "title": "Chorge、Dixit 与 Kumar 关于 Mittag–Leffler 函数第二参数的阶的问题",
+          "value": "整函数的阶刻画了每个固定自变量 z 下，函数在整个复 b 平面上关于第二参数的双对数增长速率。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Shashank Chorge",
+          "Atul Dixit",
+          "Gaurav Kumar"
+        ],
+        "locator": "arXiv:2612.05967v1, Section 10, item (2), p. 34, the question on the order in the variable b for fixed z. Equation (1.21) and the entireness paragraph are on p. 6.",
+        "path": "README.md",
+        "prior_credit": "Rogosin, Giraldi and Mainardi (2025), Proposition 2.2, establish entireness in b, as cited immediately after (1.21). Theorem 1.5 of Chorge, Dixit and Kumar gives the Taylor coefficients about b = 1 for positive real z. TrureTuring’s pinned MittagLefflerParameterGrowth.result proves convergence of the order quotient to one for every complex z and also establishes infinite type.",
+        "revision": "4ae402a08aeb136ff5754d73796b39be1ba51c4c",
+        "sha256": "425d7f3925df72587748f4c1e7dec3798bee052355149177bf50a0afa1f0ba99"
+      },
+      "state": "preparing",
+      "target_digest": "fa7f99db848eb6d99cd282b47a5a576ec716590a7987864fc12016570affdf2f"
+    }
+  }
 }
