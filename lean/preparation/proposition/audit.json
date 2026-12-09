@@ -1,0 +1,61 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The quantifier includes zero, negative real arguments, and nonreal arguments. The b-domain also includes the values with Re(b) ≤ 0 after continuation.",
+      "clause": "fixed-argument-and-order-variable",
+      "conclusion": "The quantified proposition requires the order in b to equal one for each fixed z, giving the value sought in the open question.",
+      "definitions": "E_{2,b}(z) means the two-parameter Mittag–Leffler function with first parameter two, with z used as the argument of the defining series.",
+      "dependencies": "Page 6 attributes entireness for each z to Rogosin, Giraldi and Mainardi, Proposition 2.2. The fixed TrureTuring theorem separately proves this property for the same series.",
+      "hypotheses": "The entireness paragraph after (1.21) covers every complex z at a = 2. Positivity of z in Theorem 1.5 is the hypothesis for the explicit formula (1.22).",
+      "nonvacuity": "At z = 0 the parameter function is reciprocal Gamma and takes distinct values at b = 0 and b = 1. Every complex z is admissible with no extra antecedent.",
+      "quantifiers": "For each complex argument z chosen once, the claim computes the order of one function of the variable b over the full complex plane.",
+      "scope_and_credit": "Chorge, Dixit and Kumar pose §10(2) and establish the motivating positive-real coefficient formula. TrureTuring supplies the full-domain order value.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At an argument b + 2n equal to a nonpositive integer, Mathlib Gamma and its inverse both take value zero. At z = 0, the n = 0 term survives and the rest vanish.",
+      "clause": "reciprocal-gamma-series",
+      "conclusion": "The Lean value equals E_{2,b}(z) on the original half-plane and gives its entire continuation by agreement on that open set.",
+      "definitions": "The shift in the complex Gamma argument is b + 2n. Multiplication of z to the natural power n by the inverse Gamma value is the summand of (1.21) at a = 2.",
+      "dependencies": "Mathlib Gamma.Beta supplies differentiability of inverse Gamma. The pinned upstream proves local uniform convergence using Gamma recurrence and estimates on compact disks.",
+      "hypotheses": "Equation (1.21) is displayed for Re(b) > 0 and Re(a) > 0. At a = 2 the entire summands converge locally uniformly in b, giving the continuation on all of ℂ.",
+      "nonvacuity": "The fixed upstream summability argument gives geometric contraction in the summand norm for sufficiently large n. The Lean tsum therefore takes the value of a convergent series.",
+      "quantifiers": "For each pair z and b in the complex plane, the sum ranges over every natural number n starting at zero.",
+      "scope_and_credit": "Equation (1.21) credits Wiman for the general Mittag–Leffler function. The proof uses its defining series specialized to a = 2 and the known reciprocal-Gamma extension.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The radius-zero disk contains just b = 0. Negative radii are outside the manuscript definition and are eventually excluded by the real atTop filter.",
+      "clause": "closed-disk-maximum",
+      "conclusion": "The modulus attains its maximum on the disk, so Lean's supremum equals the maximum in the frozen manuscript. The maximum modulus principle identifies it with the circle maximum at positive radius.",
+      "definitions": "Metric.closedBall (0 : ℂ) r is the centered disk. The image of this set under the modulus of the series gives the real values whose supremum is taken.",
+      "dependencies": "The argument uses compactness of closed complex disks and continuity of the entire reciprocal-Gamma series. The pinned theorem's second conjunct proves maximum attainment.",
+      "hypotheses": "For r ≥ 0 the disk is nonempty and compact. Entireness gives continuity of the series and hence continuity of the modulus on that disk.",
+      "nonvacuity": "Each disk with r ≥ 0 contains b = 0, so its image contains the modulus of an actual series value. Continuity and compactness bound this image.",
+      "quantifiers": "The order is computed separately at each fixed z. For each nonnegative radius r the maximum ranges over all b with norm at most r.",
+      "scope_and_credit": "The closed-disk formula realizes the standard entire-function order for the b-variable question on p. 34. The manuscript supplies this definition explicitly.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Values at r ≤ 1 are immaterial for atTop. The upstream lower estimate makes M_z(r) eventually exceed e, so the cutoff leaves the ordinary order quotient unchanged at large r.",
+      "clause": "order-one",
+      "conclusion": "The right-hand side is the real number one. The third conjunct of the pinned result gives the limit of exactly this quotient, and Tendsto.limsup_eq yields the requested limsup.",
+      "definitions": "Real.exp 1 is the cutoff e. The two applications of Real.log to max(e, M_z(r)) are divided by Real.log r before taking Filter.limsup along Filter.atTop.",
+      "dependencies": "The disk maximum and clipped maximum unfold to the upstream definitions. Mathlib's Filter.Tendsto.limsup_eq applies to the nontrivial real atTop filter.",
+      "hypotheses": "The cutoff ensures the inner logarithm is at least one. Along atTop, r is eventually greater than one and the denominator is then positive.",
+      "nonvacuity": "The upper and lower bounds for log M_z(r) have scale r log r for each fixed z. The two bounding double-logarithmic quotients both tend to one.",
+      "quantifiers": "At each fixed complex z, take the limsup as the single real radius r tends to positive infinity. The equality is required for every z.",
+      "scope_and_credit": "The order value comes from TrureTuring's pinned theorem. The authors' remark on order 1/Re(a) varies z at fixed parameters. Infinite type is a further conclusion of the upstream declaration.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "619022112cc969dc49b8602f68dffda4b7069d7b6cb186db3a567c948b91cbe2",
+  "repository": "lean4human/L4H-20261209-090430-F128-ChorgeDixitKumarMittagLefflerParameterOrder",
+  "reviewer_operation": "site-review-yjq173sJSyhX_MvSymSsMbAHudTykeqn4tFSEDrlY_Y",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Page 34, §10(2), asks for the order in b at fixed z. The p. 6 discussion of (1.21) establishes the relevant domain of the entire function for any complex z, while Theorem 1.5 explicitly limits the motivating coefficient formula (1.22) to positive real z. Reading the order question on the entire function's full stated domain gives the quantifier in the frozen manuscript and Lean. The series is (1.21) at a = 2 continued by the entire reciprocal Gamma. The disk maximum and atTop limsup encode the usual order with a cutoff that is eventually inactive for these functions. The question asks for a value and one is the value proved by the third conjunct of the later pinned TrureTuring result. The original authors supplied the question and positive-real coefficient formula. Their cited entireness theorem supplies the premise that makes order meaningful.",
+  "source_digest": "425d7f3925df72587748f4c1e7dec3798bee052355149177bf50a0afa1f0ba99",
+  "target_id": "proposition"
+}
