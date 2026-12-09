@@ -24,6 +24,30 @@
           "value": "整函数的阶刻画了每个固定自变量 z 下，函数在整个复 b 平面上关于第二参数的双对数增长速率。"
         }
       },
+      "review": {
+        "boundary_cases": "Reciprocal Gamma vanishes at the nonpositive integers and z = 0 supplies its zeroth series term. The disk at r = 0 is the singleton {0}. Radii r ≤ 1 do not affect the atTop limit.",
+        "correspondence": {
+          "conclusion": "The frozen manuscript asserts that the order in b equals one for every fixed complex z. The pinned TrureTuring theorem gives convergence of the same quotient to one.",
+          "correspondence": "The Lean series uses the same summands and extends across reciprocal-Gamma zeros. The modulus is continuous and attains its supremum on each nonempty compact closed disk. The real atTop filter implements the radius tending to positive infinity and the limsup expresses the stated order.",
+          "definitions": "The p. 6 series at first parameter 2 uses the entire reciprocal Gamma. The frozen manuscript takes the maximum of its modulus on the disk centered at zero and the limsup of the double-logarithmic quotient, with a lower cutoff at e.",
+          "hypotheses": "Fix any complex z and let b range through the complex plane. Equation (1.21) first defines the series for Re(b) > 0 at a = 2. Its reciprocal-Gamma extension applies across the plane by local uniform convergence. Theorem 1.5 assumes z > 0 for the explicit coefficients in (1.22).",
+          "reviewer": "site-review-yjq173sJSyhX_MvSymSsMbAHudTykeqn4tFSEDrlY_Y",
+          "scope": "The target answers §10(2) with the order value one. Theorem 1.5 supplies coefficient context. The known order 1/Re(a) for growth in z, §10(1) on Corollary 5.3, and infinite exponential type are separate from the order assertion.",
+          "source_statement": "Section 10(2), p. 34 of arXiv:2612.05967v1 asks for the order of the entire function E_{2,b}(z) of b for a fixed z. Page 6 gives its defining series (1.21) and cites entireness in b for every complex z."
+        },
+        "dependencies": "Mathlib supplies the entire reciprocal Gamma convention, real logarithms, metric closed balls, and filter limsup. The pinned TrureTuring development proves local uniform convergence, maximum attainment, and the asymptotic order through reciprocal-Gamma growth bounds.",
+        "domains": "The argument z and parameter b are complex, the series index is natural starting at zero, and the radius r is real and eventually positive along atTop.",
+        "evidence": {
+          "audit_sha256": "767db211df90976cf41f1d26c13d3b54b537b9f9ea19d2ffb1f0cacab7fb2164",
+          "owner_pull_request": 1,
+          "proposal_sha256": "619022112cc969dc49b8602f68dffda4b7069d7b6cb186db3a567c948b91cbe2"
+        },
+        "nonvacuity": "At z = 0 the series reduces to reciprocal Gamma, with values zero at b = 0 and one at b = 1. For general z, F_z(b) − z F_z(b + 2) = 1/Γ(b) also forces F_z to be nonconstant.",
+        "preparer": "site-publication-4ae402a08aeb136ff5754d73796b39be1ba51c4c",
+        "reviewer": "site-review-yjq173sJSyhX_MvSymSsMbAHudTykeqn4tFSEDrlY_Y",
+        "source_sha256": "425d7f3925df72587748f4c1e7dec3798bee052355149177bf50a0afa1f0ba99",
+        "target_digest": "fa7f99db848eb6d99cd282b47a5a576ec716590a7987864fc12016570affdf2f"
+      },
       "source": {
         "authors": [
           "Shashank Chorge",
@@ -36,7 +60,7 @@
         "revision": "4ae402a08aeb136ff5754d73796b39be1ba51c4c",
         "sha256": "425d7f3925df72587748f4c1e7dec3798bee052355149177bf50a0afa1f0ba99"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "fa7f99db848eb6d99cd282b47a5a576ec716590a7987864fc12016570affdf2f"
     }
   }
